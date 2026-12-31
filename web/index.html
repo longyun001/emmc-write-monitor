@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>eMMC · 写入监控</title><link rel="stylesheet" href="style.css"><link rel="icon" href="data:,">
+</head>
+<body>
+<header><div class="wrap flex">
+<div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="5" width="22" height="22" rx="5"/><path d="M12 2v3m8-3v3M12 27v3m8-3v3M2 12h3m-3 8h3m22-8h3m-3 8h3M9 17h4l2-6 3 10 2-5h3"/></svg>eMMC <span>Monitor</span></div>
+<div class="actions"><button id="home">演示数据</button><button id="import">导入文件</button><input type="file" id="file" accept=".csv,.json" hidden><button class="primary" id="settings">管理面板</button></div>
+</div></header>
+<main class="wrap">
+<div class="flex heading"><div><h1>写入概览 <small id="mode"></small></h1><div id="stamp"></div></div>
+<div class="actions tools"><select aria-label="选择设备" id="device"></select><button id="export">导出 CSV ↓</button></div></div>
+<div id="notice" role="status" hidden></div>
+<section id="stats"></section>
+<div class="panels">
+<section class="panel trend"><div class="flex"><h2>写入趋势</h2><div class="tabs" id="tabs"></div></div>
+<div class="flex caption"><span><i></i>已记录写入 · <span id="chartUnit">GB</span></span><span id="coverage"></span></div>
+<div id="plot"></div><div id="tip"></div>
+<div class="foot" id="info"></div>
+</section>
+<section class="panel health"><div class="flex"><h2>设备健康</h2><button class="plain" id="about">指标说明 ↗</button></div><div id="health"></div></section>
+</div>
+<section class="panel records"><div class="flex"><h2>写入明细</h2><button class="plain" id="order">按写入量排序 ↓</button></div>
+<div class="table"><table><thead><tr><th>时段（UTC+8）</th><th>写入量</th><th>平均速率</th><th>采样覆盖</th><th>状态</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="flex pagination"><span id="page"></span><div><button id="prev">上一页</button> <button id="next">下一页</button></div></div>
+</section>
+<footer>eMMC Monitor　/　主机端写入统计 · 1 GB = 10⁹ 字节</footer>
+</main>
+<dialog id="modal"><div class="flex"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div><div id="body"></div></dialog>
+<script src="app.js"></script>
+</body></html>
